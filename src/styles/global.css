@@ -1,0 +1,124 @@
+:root {
+  /* Typography */
+  --font-family-base: "SF Pro KR", "SF Pro Text", "SF Pro Icons", "Apple Gothic", "HY Gulim", "MalgunGothic", "HY Dotum", "Lexi Gulim", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  
+  --font-size-hero: 34px;
+  --font-weight-hero: 600;
+  --line-height-hero: 54.0002px;
+  --letter-spacing-hero: normal;
+  --color-hero: rgb(29, 29, 31);
+  
+  --font-size-body: 17px;
+  --color-body: rgb(29, 29, 31);
+  
+  --font-size-h2: 12px;
+
+  /* Colors */
+  --color-bg: rgb(255, 255, 255);
+  --color-text: rgb(29, 29, 31);
+  --color-nav-bg: rgba(255, 255, 255, 0.8);
+  --color-accent: #0066cc;
+
+  /* Layout */
+  --layout-max-width: 2560px;
+  --layout-section-padding: 0px;
+  --layout-border-radius: 12px;
+
+  /* Buttons */
+  --btn-bg: rgb(0, 113, 227);
+  --btn-color: rgb(255, 255, 255);
+  --btn-border-radius: 980px;
+  --btn-padding: 11px 21px;
+  --btn-font-size: 17px;
+
+  /* Card */
+  --card-box-shadow: none;
+  --card-border: 0px none rgb(29, 29, 31);
+
+  /* Navigation */
+  --nav-height: 44px;
+  --nav-backdrop-filter: saturate(1.8) blur(20px);
+  --nav-z-index: 9999;
+}
+
+.dark {
+  /* Dark Mode */
+  --color-bg: rgb(0, 0, 0);
+  --color-text: rgb(245, 245, 247);
+  --color-hero: rgb(245, 245, 247);
+  --color-body: rgb(245, 245, 247);
+}
+
+@theme inline {
+  --font-sans: var(--font-family-base);
+  
+  /* Breakpoints */
+  --breakpoint-sm: 734px;
+  --breakpoint-md: 1068px;
+  --breakpoint-lg: 1440px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+  }
+
+  .hero-text {
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-hero);
+    line-height: var(--line-height-hero);
+    letter-spacing: var(--letter-spacing-hero);
+    color: var(--color-hero);
+  }
+
+  h2 {
+    font-size: var(--font-size-h2);
+  }
+}
+
+/* Base Utility Classes based on the JSON config */
+.btn-primary {
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  border-radius: var(--btn-border-radius);
+  padding: var(--btn-padding);
+  font-size: var(--btn-font-size);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-bar {
+  height: var(--nav-height);
+  background-color: var(--color-nav-bg);
+  backdrop-filter: var(--nav-backdrop-filter);
+  -webkit-backdrop-filter: var(--nav-backdrop-filter);
+  z-index: var(--nav-z-index);
+  position: sticky;
+  top: 0;
+  width: 100%;
+}
+
+.layout-container {
+  max-width: var(--layout-max-width);
+  padding: var(--layout-section-padding);
+  border-radius: var(--layout-border-radius);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.theme-card {
+  box-shadow: var(--card-box-shadow);
+  border: var(--card-border);
+  background-color: var(--color-bg);
+  border-radius: var(--layout-border-radius);
+}
